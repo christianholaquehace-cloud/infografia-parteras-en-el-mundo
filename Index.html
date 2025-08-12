@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia Global del Cuidado Obstétrico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #2c3e50;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .stat-number {
+            font-weight: 900;
+            color: #2980b9;
+        }
+        .timeline-container {
+            position: relative;
+            padding: 2rem 0;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #bdc3c7;
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding-bottom: 2rem;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 2rem;
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 2rem;
+            text-align: left;
+        }
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background-color: #3498db;
+            border-radius: 50%;
+            border: 4px solid #f0f4f8;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+            transform: translateX(50%);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#2c3e50] mb-2">Manos que Cuidan: Una Historia Global</h1>
+            <p class="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto">Desde las antiguas parteras hasta las enfermeras obstétricas modernas, la historia del cuidado del parto es una crónica de sabiduría, ciencia y la lucha por la supervivencia de madres e hijos.</p>
+        </header>
+
+        <main class="space-y-8">
+
+            <section class="card text-center">
+                <h2 class="text-2xl font-bold text-[#2c3e50] mb-2">El Impacto de un Cuidado Experto</h2>
+                <p class="max-w-4xl mx-auto mb-4">La presencia de personal calificado durante el parto es uno de los factores más importantes para reducir la mortalidad materna. La profesionalización y el acceso a la enfermería obstétrica y la partería han salvado millones de vidas en todo el mundo.</p>
+                <div class="text-center p-4">
+                    <p class="text-3xl md:text-4xl font-bold text-[#2c3e50] max-w-4xl mx-auto leading-tight">
+                        La mortalidad materna global se ha reducido en más de un <span class="stat-number">34%</span> desde el año 2000, en gran parte gracias al aumento de la atención calificada en el parto.
+                    </p>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2 class="text-2xl font-bold text-center text-[#2c3e50] mb-6">Hitos en la Historia del Cuidado del Parto</h2>
+                <p class="text-center max-w-4xl mx-auto mb-8">La evolución del cuidado materno ha sido un viaje largo y complejo, desde las prácticas comunitarias ancestrales hasta la creación de una especialidad global basada en la evidencia científica y los derechos humanos.</p>
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="font-bold text-lg text-[#2980b9]">Antigüedad</h3>
+                        <p>Las parteras son figuras centrales y respetadas en civilizaciones como Egipto, Grecia y Roma, transmitiendo su conocimiento de generación en generación.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="font-bold text-lg text-[#2980b9]">Siglo XVII</h3>
+                        <p>En Europa, la invención y el uso secreto de los fórceps por la familia Chamberlen marcan el inicio de la intervención instrumental en el parto, dando origen al "hombre-partero".</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="font-bold text-lg text-[#2980b9]">1850s</h3>
+                        <p>Florence Nightingale funda las bases de la enfermería moderna. Al mismo tiempo, Ignaz Semmelweis demuestra que la higiene de manos reduce drásticamente la fiebre puerperal.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="font-bold text-lg text-[#2980b9]">1922</h3>
+                        <p>Se funda la Confederación Internacional de Matronas (ICM), la primera organización global para fortalecer y estandarizar la profesión de la partería.</p>
+                    </div>
+                     <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="font-bold text-lg text-[#2980b9]">1950s-70s</h3>
+                        <p>Surge el movimiento por el parto natural en Occidente, con figuras como Grantly Dick-Read y Fernand Lamaze, como respuesta a la creciente medicalización y tecnificación del parto.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h3 class="font-bold text-lg text-[#2980b9]">2000-Presente</h3>
+                        <p>Los Objetivos de Desarrollo del Milenio y los Objetivos de Desarrollo Sostenible (ODS) de la ONU establecen metas globales para reducir la mortalidad materna, promoviendo el acceso universal a parteras calificadas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h2 class="text-2xl font-bold text-center text-[#2c3e50] mb-2">El Avance Global Contra la Mortalidad Materna</h2>
+                    <p class="text-center mb-4">A lo largo de las últimas décadas, el esfuerzo conjunto de gobiernos, organizaciones y profesionales de la salud ha logrado una reducción significativa en el número de muertes maternas a nivel mundial.</p>
+                    <div class="chart-container h-80">
+                        <canvas id="mortalityTrendChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm mt-4 text-gray-600">Este gráfico muestra la caída de la Razón de Mortalidad Materna (muertes por 100,000 nacidos vivos) a nivel global.</p>
+                </div>
+                <div class="card">
+                    <h2 class="text-2xl font-bold text-center text-[#2c3e50] mb-2">La Brecha Persistente: Una Realidad Regional</h2>
+                    <p class="text-center mb-4">A pesar del progreso global, persisten enormes disparidades. El lugar donde una mujer da a luz todavía determina en gran medida su riesgo de morir, lo que evidencia la desigualdad en el acceso a cuidados de calidad.</p>
+                    <div class="chart-container h-80">
+                        <canvas id="regionalComparisonChart"></canvas>
+                    </div>
+                     <p class="text-center text-sm mt-4 text-gray-600">Comparación de la mortalidad materna en regiones con alta y baja cobertura de atención calificada en el parto.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="text-2xl font-bold text-center text-[#2c3e50] mb-2">El Equipo Global de Cuidado Materno</h2>
+                <p class="text-center max-w-4xl mx-auto mb-6">La atención del parto en el mundo es proporcionada por una diversidad de profesionales. La colaboración entre enfermeras, parteras y médicos es clave para ofrecer un cuidado integral y culturalmente sensible.</p>
+                <div class="chart-container h-96">
+                    <canvas id="workforceChart"></canvas>
+                </div>
+                 <p class="text-center text-sm mt-4 text-gray-600">Distribución estimada de los proveedores de atención al parto a nivel mundial.</p>
+            </section>
+            
+            <section class="card">
+                <h2 class="text-2xl font-bold text-center text-[#2c3e50] mb-6">Un Futuro Centrado en la Equidad y el Respeto</h2>
+                <p class="text-center max-w-4xl mx-auto mb-8">Para continuar avanzando, el mundo debe enfocarse en cerrar las brechas de desigualdad, fortalecer la fuerza laboral de enfermería y partería, y garantizar que cada mujer tenga derecho a un parto seguro y digno.</p>
+                <div class="flex flex-col md:flex-row items-stretch justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="p-4 bg-blue-100 border-t-4 border-[#3498db] rounded-lg text-center w-full md:w-1/3 flex flex-col">
+                        <span class="text-5xl mb-2">🎓</span>
+                        <h3 class="font-bold text-lg text-[#2c3e50]">Invertir en Formación</h3>
+                        <p class="text-sm flex-grow">Aumentar la inversión en la educación y capacitación de enfermeras obstétricas y parteras, siguiendo estándares internacionales.</p>
+                    </div>
+                    <div class="p-4 bg-blue-100 border-t-4 border-[#3498db] rounded-lg text-center w-full md:w-1/3 flex flex-col">
+                        <span class="text-5xl mb-2">🌍</span>
+                        <h3 class="font-bold text-lg text-[#2c3e50]">Salud Universal</h3>
+                        <p class="text-sm flex-grow">Garantizar que todas las mujeres, sin importar su ubicación o nivel socioeconómico, tengan acceso a servicios de salud materna de calidad.</p>
+                    </div>
+                    <div class="p-4 bg-blue-100 border-t-4 border-[#3498db] rounded-lg text-center w-full md:w-1/3 flex flex-col">
+                        <span class="text-5xl mb-2">🤝</span>
+                        <h3 class="font-bold text-lg text-[#2c3e50]">Respeto y Dignidad</h3>
+                        <p class="text-sm flex-grow">Promover modelos de atención que respeten las decisiones, la cultura y la autonomía de las mujeres, erradicando la violencia obstétrica.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 py-6 border-t border-gray-300">
+            <p class="text-gray-600">Infografía basada en datos de la Organización Mundial de la Salud (OMS), UNICEF y el Banco Mundial.</p>
+        </footer>
+    </div>
+
+    <script>
+        const FONT_COLOR = '#2c3e50';
+        const GRID_COLOR = '#ecf0f1';
+        const PALETTE = {
+            darkBlue: '#2c3e50',
+            blue: '#3498db',
+            lightBlue: '#5dade2',
+            green: '#2ecc71',
+            gray: '#95a5a6'
+        };
+
+        const tooltipPlugin = {
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                titleFont: { size: 16, weight: 'bold' },
+                bodyFont: { size: 14 },
+                padding: 12,
+                cornerRadius: 4,
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        return Array.isArray(label) ? label.join(' ') : label;
+                    }
+                }
+            }
+        };
+        
+        function wrapLabel(str, maxWidth) {
+            if (str.length <= maxWidth) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            new Chart(document.getElementById('mortalityTrendChart'), {
+                type: 'line',
+                data: {
+                    labels: ['2000', '2005', '2010', '2015', '2020'],
+                    datasets: [{
+                        label: 'Razón de Mortalidad Materna Global',
+                        data: [339, 297, 250, 227, 223],
+                        borderColor: PALETTE.blue,
+                        backgroundColor: PALETTE.blue + '33',
+                        fill: true,
+                        tension: 0.1,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { ...tooltipPlugin, legend: { display: false } },
+                    scales: {
+                        y: { 
+                            beginAtZero: false,
+                            title: { display: true, text: 'Muertes por 100,000 nacidos vivos' },
+                            ticks: { color: FONT_COLOR },
+                            grid: { color: GRID_COLOR }
+                        },
+                        x: { 
+                            ticks: { color: FONT_COLOR },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            const regionalLabels = ['África Subsahariana', 'Asia Meridional', 'América Latina y Caribe', 'Europa y Norteamérica'].map(l => wrapLabel(l, 16));
+            new Chart(document.getElementById('regionalComparisonChart'), {
+                type: 'bar',
+                data: {
+                    labels: regionalLabels,
+                    datasets: [{
+                        label: 'Razón de Mortalidad Materna (2020)',
+                        data: [545, 134, 77, 12],
+                        backgroundColor: [PALETTE.darkBlue, PALETTE.lightBlue, PALETTE.green, PALETTE.gray],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { ...tooltipPlugin, legend: { display: false } },
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            ticks: { color: FONT_COLOR },
+                            grid: { color: GRID_COLOR }
+                        },
+                        x: { 
+                            ticks: { color: FONT_COLOR },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('workforceChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Enfermeras y Parteras Profesionales', 'Médicos (Obstetras/Generales)', 'Parteras Tradicionales y otros'],
+                    datasets: [{
+                        label: 'Modelo de Atención Global',
+                        data: [65, 25, 10],
+                        backgroundColor: [PALETTE.blue, PALETTE.darkBlue, PALETTE.gray],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { ...tooltipPlugin, legend: { position: 'bottom' } },
+                    cutout: '60%'
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
